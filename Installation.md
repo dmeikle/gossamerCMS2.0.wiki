@@ -40,7 +40,7 @@ eg:
 ```
 # Installation For Database Server
 If running a database server:
-- open the /app/config/config.yml file and change serverType from 'standard' to 'database'.
+- open the /app/config/config.yml file and change server_context from 'standard' to 'database'.
 - run the following:
 ```
 sh generaterouting.sh
