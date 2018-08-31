@@ -163,5 +163,74 @@ logger:
     #class: Monolog\Logger
     class: MyNamespace\MyLogger
 ```
+## Salts
+PLEASE CHANGE YOUR SALTS! I can't believe how many projects I've worked on in the past where a production site has 'ThisIsYourSaltPleaseChangeIt' as the salt that came with a default download of a given framework.
 
+## Routing Slugs
+Routing slugs are uri segments to be ignored by the routing methods.
+The following URI:
+```
+/members/0/20 will map to the members component
+```
+the URI:
+/siteadministration/members/0/20 will also map to the members component in the site administration area. 
+By adding:
+```
+- siteadministration
+```
+to the routing slugs configuration the routing methods will ignore this and look for the next URI segment to determine which component should be mapped to.
+
+## Cookies
+NAME YOUR COOKIES! You can create a custom cookie name that is unique and identifiable to your website here. Do not create cookie names in your code - that's just poor coding standards and this is not a homework assignment.
+
+## Debug Mode
+Debug mode is used for overriding specific values in the system and can be used to turn on debug logging.
+Debug mode is a simple true/false setting.
+
+## Theme
+Themes are for standard HTML output (basic web server) and are not necessary for mobile/JSON servers. 
+By default the 'gossamer' them is used but should be changed after installation if HTML templates will be used.
+The 'public' setting is the name of the uploaded templates directory to be used for all public and client facing web pages (including logged in member areas).
+The 'admin' setting is the name of the uploaded templates directory to be used for all site administration web pages.
+
+```
+theme:
+    default: gossamer
+    public: gossamer
+    admin: name-of-theme-here
+```
+New theme keys can be added as required.
+eg:
+```
+theme:
+    default: gossamer
+    public: gossamer
+    admin: name-of-theme-here
+    # portal could be a logged in 'members only' section of the website
+    portal: name-of-alternate-theme-here
+```
+## Upload Directory
+This is where you can specify the name of a directory for uploading files that will NOT be public facing. It will look for these directories inside of the site root (eg: /var/www/mywebsite/name-of-upload-directory) and NOT inside the /web directory
+```
+upload_directory:
+    root: upload-directory-name-here
+```
+
+## Shopping Cart
+Some versions of Gossamer CMS have been released with a built in shopping cart for demonstration. For SEO purposes you can rename the first URI segment that will map to the shoppingcart directory inside of the /src directory. By default, the routing would expect the URI segment 'shoppingcart' to map to the shoppingcart directory. This override would allow for a custom URI to be used.
+eg:
+```
+shoppingcart:
+    slug: super-widgets
+```
+This would allow the custom URI of /super-widgets/red-widget-123 to map to the shopping cart directory, making it easier for search engines to crawl and recognize your website as a place to find an array of products that are 'super widgets'.
+
+## Locate
+This is a default locale setting for multi-locale responses. If the system cannot recognize the user's default locale it will revert to the locale specified here for finding its language specific strings
+locale: en_US
+
+security:
+    variables:
+        secure: true
+        paranoid: true
 
